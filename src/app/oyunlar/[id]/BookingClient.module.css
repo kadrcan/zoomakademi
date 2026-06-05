@@ -1,0 +1,314 @@
+.bookingContainer {
+  display: grid;
+  grid-template-columns: 3fr 2fr;
+  gap: 2.5rem;
+  margin-top: 2rem;
+}
+
+.detailsHeader {
+  margin-bottom: 2rem;
+  background: radial-gradient(circle at 10% 50%, rgba(229, 9, 20, 0.08) 0%, rgba(10, 10, 12, 0) 50%);
+  padding: 2.5rem;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+}
+
+.title {
+  font-size: 2.2rem;
+  font-weight: 800;
+  margin-bottom: 0.75rem;
+}
+
+.metaInfo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+.metaItem {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* --- Seating Map Section --- */
+.seatingMap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+  padding: 3rem 2rem;
+}
+
+.stage {
+  width: 70%;
+  height: 40px;
+  background: linear-gradient(180deg, rgba(229, 9, 20, 0.3) 0%, rgba(229, 9, 20, 0.02) 100%);
+  border-top: 3px solid var(--primary);
+  border-radius: 10px 10px 100px 100px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--primary);
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  box-shadow: 0 5px 25px rgba(229, 9, 20, 0.25);
+  margin-bottom: 1.5rem;
+}
+
+.grid {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  user-select: none;
+  width: 100%;
+  max-width: 550px;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  width: 100%;
+}
+
+.rowLabel {
+  width: 25px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.seats {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.4rem;
+  flex-grow: 1;
+}
+
+.seat {
+  aspect-ratio: 1/1;
+  flex-grow: 1;
+  max-width: 32px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  transition: all 0.15s ease;
+}
+
+.seat:hover {
+  background: rgba(255, 255, 255, 0.15);
+  color: var(--foreground);
+  transform: scale(1.08);
+}
+
+.seatVip {
+  border-color: var(--accent);
+  background: rgba(255, 215, 0, 0.04);
+  color: var(--accent);
+}
+
+.seatVip:hover {
+  background: rgba(255, 215, 0, 0.15);
+}
+
+.seatSelected {
+  background: var(--primary) !important;
+  border-color: var(--primary) !important;
+  color: #fff !important;
+  box-shadow: var(--glow-shadow);
+}
+
+.seatOccupied {
+  background: #25252a !important;
+  border-color: rgba(255, 255, 255, 0.02) !important;
+  color: rgba(255, 255, 255, 0.15) !important;
+  cursor: not-allowed;
+  transform: none !important;
+}
+
+.seatBlocked {
+  background: #151518 !important;
+  border-color: rgba(255, 255, 255, 0.02) !important;
+  color: transparent !important;
+  cursor: not-allowed;
+  transform: none !important;
+  position: relative;
+}
+
+.seatBlocked::after {
+  content: 'x';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: rgba(255, 255, 255, 0.08);
+  font-size: 0.8rem;
+}
+
+/* --- Legend --- */
+.legend {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  width: 100%;
+  margin-top: 1.5rem;
+  border-top: 1px solid var(--border);
+  padding-top: 1.5rem;
+}
+
+.legendItem {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.legendColor {
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+/* --- Checkout Form --- */
+.checkoutSidebar {
+  position: sticky;
+  top: 90px;
+  height: fit-content;
+}
+
+.sidebarTitle {
+  font-size: 1.3rem;
+  font-weight: 700;
+  margin-bottom: 1.5rem;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 0.75rem;
+}
+
+.recapList {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.recapRow {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.95rem;
+}
+
+.recapLabel {
+  color: var(--text-muted);
+}
+
+.recapValue {
+  font-weight: 600;
+}
+
+.formGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.label {
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.input {
+  width: 100%;
+  padding: 0.65rem 0.9rem;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--foreground);
+  font-size: 0.9rem;
+  transition: all 0.2s ease;
+}
+
+.input:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 8px rgba(229, 9, 20, 0.2);
+}
+
+/* Simulated Payment Form */
+.cardInputGrid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+}
+
+/* Success layout */
+.ticketSuccess {
+  text-align: center;
+  padding: 2rem 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.successIcon {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: rgba(46, 204, 113, 0.1);
+  border: 1px solid rgba(46, 204, 113, 0.3);
+  color: #2ecc71;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ticketBadge {
+  background: rgba(255, 215, 0, 0.06);
+  border: 1px dashed var(--accent);
+  padding: 1.5rem;
+  border-radius: 12px;
+  width: 100%;
+  max-width: 400px;
+  margin: 1rem 0;
+  text-align: center;
+}
+
+.ticketCode {
+  font-size: 1.8rem;
+  font-family: monospace;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: 2px;
+  margin-top: 0.5rem;
+}
+
+@media (max-width: 900px) {
+  .bookingContainer {
+    grid-template-columns: 1fr;
+  }
+  
+  .checkoutSidebar {
+    position: relative;
+    top: 0;
+  }
+}

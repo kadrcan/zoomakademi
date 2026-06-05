@@ -1,0 +1,56 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/client"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model Show {
+  id              String   @id @default(uuid())
+  title           String
+  description     String
+  posterUrl       String
+  date            DateTime
+  durationMinutes Int
+  basePrice       Float
+  zoomMeetingLink String
+  status          String   // "ACTIVE" | "ARCHIVED" | "UPCOMING"
+  seatingLayout   String   // JSON string representing { rows, cols, vipRows, blockedSeats }
+  tickets         Ticket[]
+}
+
+model TeamMember {
+  id       String @id @default(uuid())
+  name     String
+  role     String // "ACTOR" | "DIRECTOR" | "TECHNICIAN" | "ACADEMY_TEACHER"
+  bio      String
+  imageUrl String
+}
+
+model Application {
+  id            String   @id @default(uuid())
+  applicantName String
+  email         String
+  phone         String
+  type          String   // "ACTOR" | "CREW" | "ACADEMY_STUDENT"
+  notes         String
+  createdAt     DateTime @default(now())
+}
+
+model Ticket {
+  id            String   @id @default(uuid())
+  showId        String
+  show          Show     @relation(fields: [showId], references: [id])
+  customerName  String
+  customerEmail String
+  ticketCode    String   @unique
+  seatNumbers   String   // Comma separated seats, e.g. "A1, A2"
+  totalPrice    Float
+  isPaid        Boolean  @default(false)
+  purchasedAt   DateTime @default(now())
+}

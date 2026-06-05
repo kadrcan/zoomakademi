@@ -1,0 +1,36 @@
+{
+  "theme": {
+    "primary": "#E50914",
+    "primaryHover": "#F40F1D",
+    "secondary": "#1A1A1A",
+    "accent": "#FFD700",
+    "accentHover": "#FFC400",
+    "background": "#0A0A0C",
+    "foreground": "#E0E0E6",
+    "cardBackground": "rgba(22, 22, 26, 0.7)",
+    "border": "rgba(255, 255, 255, 0.08)",
+    "textMuted": "#8E8E9F",
+    "fontFamily": "'Outfit', 'Inter', sans-serif"
+  },
+  "branding": {
+    "name": "Zoom Tiyatrosu",
+    "tagline": "Dijital Sahne, Sınırsız Deneyim",
+    "description": "Fiziksel sınırları ortadan kaldıran, evinizin konforunda canlı tiyatro deneyimi sunan yeni nesil dijital sanat platformu.",
+    "email": "iletisim@zoomtiyatrosu.com",
+    "phone": "+90 (212) 555 0199",
+    "address": "Dijital Sahne - Zoom Video Communications Platformu",
+    "logoUrl": "/images/logo.png",
+    "socials": {
+      "instagram": "https://instagram.com/zoomtiyatro",
+      "twitter": "https://twitter.com/zoomtiyatro",
+      "youtube": "https://youtube.com/zoomtiyatro",
+      "facebook": "https://facebook.com/zoomtiyatro"
+    }
+  },
+  "booking": {
+    "defaultRows": 6,
+    "defaultCols": 8,
+    "vipRowMultiplier": 1.5,
+    "currency": "₺"
+  }
+}
